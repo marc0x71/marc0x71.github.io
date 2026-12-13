@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
+    {% set social_title = config.title %}
+    {% set meta_description = config.description %}
+    {% set canonical_url = config.base_url ~ (current_path | default(value="/")) %}
+    {% if page is defined %}
+        {% set social_title = page.title | default(value=config.title) %}
+        {% set meta_description = page.description | default(value=config.description) %}
+        {% set canonical_url = page.permalink %}
+    {% endif %}
+    {% if config.generate_feeds %}
+        {% set feed_url = get_url(path="atom.xml", lang=lang, trailing_slash=false) %}
+    {% endif %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{{ config.title }}{% endblock %}</title>
@@ -17,14 +28,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+    <meta name="description" content="{{ meta_description }}">
     <meta name="author" content="Marco Bollero">
 
     <!-- OpenGraph -->
-    <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock %}">
+    <meta property="og:title" content="{{ social_title }}">
+    <meta property="og:description" content="{{ meta_description }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ config.base_url }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:site_name" content="{{ config.title }}">
     {% block og_image %}
     <meta property="og:image" content="{{ config.base_url }}/og-image.png">
@@ -32,8 +43,8 @@
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock %}">
+    <meta name="twitter:title" content="{{ social_title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
     {% block twitter_image %}
     <meta name="twitter:image" content="{{ config.base_url }}/og-image.png">
     {% endblock %}
@@ -42,7 +53,7 @@
 
     <!-- Canonical URL -->
     {% block canonical %}
-    <link rel="canonical" href="{{ config.base_url }}{{ current_path | default(value='/') }}">
+    <link rel="canonical" href="{{ canonical_url }}">
     {% endblock canonical %}
 
     <!-- CSS -->
@@ -54,7 +65,7 @@
     
     <!-- RSS -->
     {% if config.generate_feeds %}
-    <link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+    <link rel="alternate" type="application/atom+xml" title="Atom" href="{{ feed_url }}">
     {% endif %}
 </head>
 <body>
@@ -94,9 +105,9 @@
                 <a href="https://creativecommons.org/licenses/by/4.0/">Content: CC BY 4.0</a>
                 &nbsp;|&nbsp;
                 Powered by <a href="https://www.getzola.org/" target="_blank">Zola</a>
-                {% if lang == "it" %}
+                {% if config.generate_feeds %}
                 &nbsp;|&nbsp;
-                <a href="/atom.xml" title="Iscriviti al feed RSS">RSS 📡</a>
+                <a href="{{ feed_url }}">Atom 📡</a>
                 {% endif %}
             </p>
             <a rel="me" href="https://mastodon.uno/@marcobollero" style="display:none;"> Mastodon </a>
