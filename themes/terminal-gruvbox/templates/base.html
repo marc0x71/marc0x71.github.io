@@ -4,7 +4,8 @@
     {% set social_title = config.title %}
     {% set social_image = get_url(path="og-image.png") %}
     {% set meta_description = config.description %}
-    {% set canonical_url = config.base_url ~ (current_path | default(value="/")) %}
+    {% set canonical_path = current_path | default(value="/") %}
+    {% set canonical_url = config.base_url ~ canonical_path %}
     {% if page is defined %}
         {% set social_title = page.title | default(value=config.title) %}
         {% set meta_description = page.description | default(value=config.description) %}
