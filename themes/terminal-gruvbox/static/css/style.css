@@ -373,6 +373,73 @@ blockquote p {
   color: var(--accent);
 }
 
+.post-share {
+  margin-top: 2rem;
+}
+
+.post-share h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-action:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg2);
+  color: var(--fg0);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-action:focus-visible,
+.share-url:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.share-action svg {
+  width: 1em;
+  height: 1em;
+}
+
+.share-status {
+  color: var(--fg3);
+  font-size: 0.85rem;
+}
+
+.share-status:not(:empty),
+.share-url:not([hidden]) {
+  margin-top: 0.5rem;
+}
+
+.share-url {
+  width: min(100%, 34rem);
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--bg1);
+  color: var(--fg0);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
 /* ========================================
    FOOTER
    ======================================== */

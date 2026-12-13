@@ -41,6 +41,49 @@
         {{ page.content | safe }}
     </div>
     
+    {% set content_section = page.relative_path | split(pat="/") | first %}
+    {% if content_section == "blog" %}
+    {% set is_english = lang == "en" %}
+    {% set mastodon_text = page.title ~ " " ~ page.permalink %}
+    <section class="post-share" aria-labelledby="share-title">
+        <h2 id="share-title">{% if is_english %}Share{% else %}Condividi{% endif %}</h2>
+        <div class="share-actions">
+            <a class="share-action" href="https://twitter.com/intent/tweet?url={{ page.permalink | urlencode }}&amp;text={{ page.title | urlencode }}"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="{% if is_english %}Share on X{% else %}Condividi su X{% endif %}">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.84L0 1.15h7.59l5.25 6.94 6.06-6.94Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/>
+                </svg>
+                X
+            </a>
+            <a class="share-action" href="https://share.joinmastodon.org/#text={{ mastodon_text | urlencode }}"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="{% if is_english %}Share on Mastodon{% else %}Condividi su Mastodon{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 5.5C6.5 4 9 3.5 12 3.5s5.5.5 7 2c1 1 1.5 2.5 1.5 4.5 0 4-1.5 6-5.5 6.5a21 21 0 0 1-6 0c.4 2 2 3 4 3h3M5 5.5C4 6.5 3.5 8 3.5 10c0 3.5.5 6.5 3 8"/>
+                    <path d="M8 13V9.5a2 2 0 0 1 4 0V12m0-2.5a2 2 0 0 1 4 0V13"/>
+                </svg>
+                Mastodon
+            </a>
+            <button type="button" class="share-action" id="copy-share-link" hidden
+                    data-url="{{ page.permalink }}"
+                    data-copied="{% if is_english %}Link copied.{% else %}Link copiato.{% endif %}"
+                    data-manual="{% if is_english %}Copy the selected link manually.{% else %}Copia manualmente il link selezionato.{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true">
+                    <path d="M10 13.5a4 4 0 0 0 5.7 0l4-4a4 4 0 0 0-5.7-5.7l-2 2m2 4.7a4 4 0 0 0-5.7 0l-4 4a4 4 0 0 0 5.7 5.7l2-2"/>
+                </svg>
+                {% if is_english %}Copy link{% else %}Copia link{% endif %}
+            </button>
+        </div>
+        <div id="copy-share-status" class="share-status" role="status"></div>
+        <input id="copy-share-url" class="share-url" type="url" value="{{ page.permalink }}" readonly hidden
+               aria-label="{% if is_english %}Article link{% else %}Link dell’articolo{% endif %}">
+    </section>
+    <script defer src="{{ get_url(path='js/share.js') }}"></script>
+    {% endif %}
+
     <!-- COMMENTI GISCUS -->
     {% if page.extra.comments | default(value=true) %}
     <hr style="margin: 3rem 0; border: 1px solid var(--border);">
