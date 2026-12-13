@@ -13,7 +13,8 @@
         {% set content_section = page.relative_path | split(pat="/") | first %}
         {% if content_section == "blog" %}
             {% set image_path = "social-cards/" ~ page.relative_path ~ ".png" %}
-            {% if get_image_metadata(path=image_path, allow_missing=true) %}
+            {% set image_metadata = get_image_metadata(path=image_path, allow_missing=true) %}
+            {% if image_metadata %}
                 {% set social_image = get_url(path=image_path, cachebust=true) %}
             {% endif %}
         {% endif %}
