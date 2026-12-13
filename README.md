@@ -30,6 +30,14 @@ zola serve
 
 Open http://127.0.0.1:1111
 
+### Social cards
+
+The GitHub Pages build generates a PNG for each published article. To preview
+the cards locally, install Python 3.11+, Pillow, and JetBrains Mono Bold, then run
+`python3 scripts/generate-social-cards.py` from the repository root before
+`zola serve`. Use `--font /path/to/JetBrainsMono-Bold.ttf` if Pillow cannot find
+the installed font. Rerun the script after adding an article or editing its title.
+
 ## AI Usage Policy
 
 Some content on this blog may be created with AI assistance (ChatGPT, Claude for example) for:

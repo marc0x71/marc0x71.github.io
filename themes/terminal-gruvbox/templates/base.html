@@ -2,12 +2,20 @@
 <html lang="{{ lang }}">
 <head>
     {% set social_title = config.title %}
+    {% set social_image = get_url(path="og-image.png") %}
     {% set meta_description = config.description %}
     {% set canonical_url = config.base_url ~ (current_path | default(value="/")) %}
     {% if page is defined %}
         {% set social_title = page.title | default(value=config.title) %}
         {% set meta_description = page.description | default(value=config.description) %}
         {% set canonical_url = page.permalink %}
+        {% set content_section = page.relative_path | split(pat="/") | first %}
+        {% if content_section == "blog" %}
+            {% set image_path = "social-cards/" ~ page.relative_path ~ ".png" %}
+            {% if get_image_metadata(path=image_path, allow_missing=true) %}
+                {% set social_image = get_url(path=image_path, cachebust=true) %}
+            {% endif %}
+        {% endif %}
     {% endif %}
     {% if config.generate_feeds %}
         {% set feed_url = get_url(path="atom.xml", lang=lang, trailing_slash=false) %}
@@ -38,7 +46,7 @@
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:site_name" content="{{ config.title }}">
     {% block og_image %}
-    <meta property="og:image" content="{{ config.base_url }}/og-image.png">
+    <meta property="og:image" content="{{ social_image }}">
     {% endblock %}
 
     <!-- Twitter Cards -->
@@ -46,7 +54,7 @@
     <meta name="twitter:title" content="{{ social_title }}">
     <meta name="twitter:description" content="{{ meta_description }}">
     {% block twitter_image %}
-    <meta name="twitter:image" content="{{ config.base_url }}/og-image.png">
+    <meta name="twitter:image" content="{{ social_image }}">
     {% endblock %}
 
     <meta name="fediverse:creator" content="@marcobollero@mastodon.uno">

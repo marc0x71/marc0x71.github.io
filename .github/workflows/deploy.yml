@@ -27,6 +27,14 @@ jobs:
         with:
           tool: zola@0.22.0
 
+      - name: Generate social cards
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-jetbrains-mono
+          python3 -m venv "${RUNNER_TEMP}/social-cards"
+          "${RUNNER_TEMP}/social-cards/bin/python" -m pip install "Pillow>=11,<14"
+          "${RUNNER_TEMP}/social-cards/bin/python" scripts/generate-social-cards.py
+
       - name: Build site
         run: zola build
 
