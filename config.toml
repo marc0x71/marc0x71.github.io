@@ -1,5 +1,5 @@
 # config.toml
-base_url = "https://marc0x71.github.io"
+base_url = "https://blog.marcobollero.it"
 title = "~/il-codice-di-marco"
 description = "Benvenuto nel mio blog dove scrivo di Linux🐧, Programmazione Rust🦀, Neovim e Git."
 
