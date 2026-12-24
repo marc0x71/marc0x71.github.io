@@ -45,6 +45,8 @@ Il cliente internalizza lo sviluppo e diventa il fornitore di se stesso. Magari 
 
 So già che cosa mi si può obiettare. Un sito di rappresentanza non è un programma che gestisce paghe o dati sanitari: lì servono manutenzione, sicurezza e qualcuno che risponda degli errori. E se il software costa meno, magari lo chiederà anche chi finora non poteva permetterselo. È vero, il lavoro non sparirà del tutto. Ma se una persona sola può fare quello che prima facevano in dieci, la domanda dovrebbe crescere di dieci volte solo per tornare al punto di partenza.
 
+Per le grandi aziende va fatto un discorso a parte. Avere una società esterna che risponda, per contratto e davanti alla legge, di eventuali disservizi probabilmente vincerà sulla voglia di internalizzare. Le software house quindi non spariranno, ma molte potrebbero ridimensionarsi e trasformarsi in qualcosa di diverso: un guscio che offre garanzia legale, continuità e gestione del rischio, appoggiato a un nucleo piccolissimo di 2 o 3 senior o freelance molto produttivi con i loro agenti IA. Il cliente continua a pagare una società, ma dietro quella società l'esercito non c'è più.
+
 E allora, tutto l'esercito di freelance che c'era prima?
 
 ## "Dovete fare gli architetti"

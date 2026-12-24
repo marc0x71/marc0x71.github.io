@@ -45,6 +45,8 @@ The client brings development in-house and becomes their own supplier. Maybe the
 
 I already know what the objection will be. A company website is not a program that handles payroll or health data: that takes maintenance, security, and someone who answers for the mistakes. And if software costs less, maybe people who couldn't afford it until now will start asking for it too. True, the work won't disappear entirely. But if one person can do what used to take ten, demand would have to grow tenfold just to get back to where we started.
 
+Large companies deserve a separate note. For them, having an outside firm that is contractually and legally accountable for any disruption will probably outweigh the desire to bring everything in-house. So software houses won't disappear, but many could shrink and turn into something else: a shell offering legal guarantees, continuity, and risk management, resting on a tiny core of 2 or 3 highly productive seniors or freelancers with their AI agents. The client keeps paying a company, but behind that company there's no army anymore.
+
 So what about that whole army of freelancers we had before?
 
 ## "You need to become architects"
